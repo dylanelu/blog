@@ -8,10 +8,10 @@
     <meta name="HandheldFriendly" content="True" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <link rel="preload" as="style" href="/assets/built/screen.css?v=9427fdeac3" />
-    <link rel="preload" as="script" href="/assets/built/casper.js?v=9427fdeac3" />
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=cc0ec5e8b9" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=cc0ec5e8b9" />
 
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=9427fdeac3" />
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=cc0ec5e8b9" />
 
     <meta name="description" content="BOMs are important for telling manufacturers what parts should be used in a PCB design. In this article, I&#x27;ll explain my process of creating one without a lot of effort.">
     <link rel="icon" href="https://blog.dylanlu.com/content/images/size/w256h256/2023/03/icon_ball.png" type="image/png">
@@ -62,9 +62,9 @@
         "name": "Dylan Lu",
         "image": {
             "@type": "ImageObject",
-            "url": "https://blog.dylanlu.com/content/images/2023/03/IMG_4955-2.jpg",
-            "width": 1200,
-            "height": 1258
+            "url": "https://blog.dylanlu.com/content/images/2026/09/IMG_2868-1.jpg",
+            "width": 867,
+            "height": 809
         },
         "url": "https://blog.dylanlu.com/author/dylan/",
         "sameAs": [
@@ -165,7 +165,7 @@
             <ul class="author-list">
                 <li class="author-list-item">
                     <a href="/author/dylan/" class="author-avatar" aria-label="Read more of Dylan Lu">
-                        <img class="author-profile-image" src="/content/images/size/w100/2023/03/IMG_4955-2.jpg" alt="Dylan Lu" />
+                        <img class="author-profile-image" src="/content/images/size/w100/2026/09/IMG_2868-1.jpg" alt="Dylan Lu" />
                     </a>
                 </li>
             </ul>
@@ -196,7 +196,7 @@
     </header>
 
     <section class="gh-content gh-canvas">
-        <p>Summer is almost here. With only 7 weeks to go, I have a lot of work before I am ready to get all of my LunchTrak tags manufactured and shipped. One of the biggest things to do beforehand, however, is to get a final invoice ready for the school to review and decide whether they want to pay. I've always had an estimate of how much the parts would cost overall, but I will need a more succinct list. That's where the Bill of Materials (or BOM) comes in. The BOM is mainly used to tell the manufacturers what parts I want to use in my PCB and where they should source them, but it also helps give a final price for the board. Originally, I was too lazy to research which parts to use, and that is partly because I didn't know where to look. Luckily, some Redditors suggested <a href="https://octopart.com/?ref=localhost">Octopart </a>because of its powerful search engine for parts.</p><h2 id="researching-parts">Researching Parts</h2><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-1.png" class="kg-image" alt loading="lazy" width="1920" height="983" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-1.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2023/04/image-1.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2023/04/image-1.png 1600w, https://blog.dylanlu.com/content/images/2023/04/image-1.png 1920w" sizes="(min-width: 720px) 720px"><figcaption>Octopart</figcaption></figure><p>For example, if I wanted to find a resistor component with a specific resistance, I would go to Passive Components --&gt; Resistors --&gt; Chip SMD Resistors and then filter out the right footprint and resistance values. It even compares costs across many different distributors, making it nice for me to pick the best price. I went with Mouser for most components, though, because of its very high reputation.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-2.png" class="kg-image" alt loading="lazy" width="1585" height="455" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-2.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2023/04/image-2.png 1000w, https://blog.dylanlu.com/content/images/2023/04/image-2.png 1585w" sizes="(min-width: 720px) 720px"><figcaption>Searching for resistors</figcaption></figure><p>After finding the component that I wanted, it would take me to the distributor's official page for more details on the exact part # to put in my BOM.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-4.png" class="kg-image" alt loading="lazy" width="1220" height="720" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-4.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2023/04/image-4.png 1000w, https://blog.dylanlu.com/content/images/2023/04/image-4.png 1220w" sizes="(min-width: 720px) 720px"><figcaption>Mouser Electronics</figcaption></figure><h2 id="putting-it-all-together">Putting It All Together</h2><p>With the parts in mind, I could now go back to EasyEDA and fill in the corresponding data for each component. It took a while, but it was oddly satisfying entering all of this data.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-5.png" class="kg-image" alt loading="lazy" width="811" height="371" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-5.png 600w, https://blog.dylanlu.com/content/images/2023/04/image-5.png 811w" sizes="(min-width: 720px) 720px"><figcaption>EasyEDA Schematic Editor</figcaption></figure><p>And just like that, we can now easily generate a BOM with all of the information we need. Thank God I didn't have to fill this table out by hand.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-6.png" class="kg-image" alt loading="lazy" width="969" height="537" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-6.png 600w, https://blog.dylanlu.com/content/images/2023/04/image-6.png 969w" sizes="(min-width: 720px) 720px"><figcaption>Exporting my BOM</figcaption></figure><h2 id="conclusion">Conclusion</h2><p>With a BOM created, I'll be able to get real quotes from the manufacturer on building my LunchTrak tags; the school will be happy to finally know how much the project will cost. The only sad thing, though, is that the ATM2 Module I am using is not listed by any major parts distributor. PCBWay, which is the manufacturer that I will most likely use, does support user-submitted parts, but it is kinda annoying to have to do that in the first place. Oh well, I guess we'll see how that goes.</p>
+        <p>Summer is almost here. With only 7 weeks to go, I have a lot of work before I am ready to get all of my LunchTrak tags manufactured and shipped. One of the biggest things to do beforehand, however, is to get a final invoice ready for the school to review and decide whether they want to pay. I've always had an estimate of how much the parts would cost overall, but I will need a more succinct list. That's where the Bill of Materials (or BOM) comes in. The BOM is mainly used to tell the manufacturers what parts I want to use in my PCB and where they should source them, but it also helps give a final price for the board. Originally, I was too lazy to research which parts to use, and that is partly because I didn't know where to look. Luckily, some Redditors suggested <a href="https://octopart.com/?ref=dylan-desktop.tail90f9a9.ts.net">Octopart </a>because of its powerful search engine for parts.</p><h2 id="researching-parts">Researching Parts</h2><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-1.png" class="kg-image" alt loading="lazy" width="1920" height="983" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-1.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2023/04/image-1.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2023/04/image-1.png 1600w, https://blog.dylanlu.com/content/images/2023/04/image-1.png 1920w" sizes="(min-width: 720px) 720px"><figcaption>Octopart</figcaption></figure><p>For example, if I wanted to find a resistor component with a specific resistance, I would go to Passive Components --&gt; Resistors --&gt; Chip SMD Resistors and then filter out the right footprint and resistance values. It even compares costs across many different distributors, making it nice for me to pick the best price. I went with Mouser for most components, though, because of its very high reputation.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-2.png" class="kg-image" alt loading="lazy" width="1585" height="455" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-2.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2023/04/image-2.png 1000w, https://blog.dylanlu.com/content/images/2023/04/image-2.png 1585w" sizes="(min-width: 720px) 720px"><figcaption>Searching for resistors</figcaption></figure><p>After finding the component that I wanted, it would take me to the distributor's official page for more details on the exact part # to put in my BOM.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-4.png" class="kg-image" alt loading="lazy" width="1220" height="720" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-4.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2023/04/image-4.png 1000w, https://blog.dylanlu.com/content/images/2023/04/image-4.png 1220w" sizes="(min-width: 720px) 720px"><figcaption>Mouser Electronics</figcaption></figure><h2 id="putting-it-all-together">Putting It All Together</h2><p>With the parts in mind, I could now go back to EasyEDA and fill in the corresponding data for each component. It took a while, but it was oddly satisfying entering all of this data.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-5.png" class="kg-image" alt loading="lazy" width="811" height="371" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-5.png 600w, https://blog.dylanlu.com/content/images/2023/04/image-5.png 811w" sizes="(min-width: 720px) 720px"><figcaption>EasyEDA Schematic Editor</figcaption></figure><p>And just like that, we can now easily generate a BOM with all of the information we need. Thank God I didn't have to fill this table out by hand.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2023/04/image-6.png" class="kg-image" alt loading="lazy" width="969" height="537" srcset="https://blog.dylanlu.com/content/images/size/w600/2023/04/image-6.png 600w, https://blog.dylanlu.com/content/images/2023/04/image-6.png 969w" sizes="(min-width: 720px) 720px"><figcaption>Exporting my BOM</figcaption></figure><h2 id="conclusion">Conclusion</h2><p>With a BOM created, I'll be able to get real quotes from the manufacturer on building my LunchTrak tags; the school will be happy to finally know how much the project will cost. The only sad thing, though, is that the ATM2 Module I am using is not listed by any major parts distributor. PCBWay, which is the manufacturer that I will most likely use, does support user-submitted parts, but it is kinda annoying to have to do that in the first place. Oh well, I guess we'll see how that goes.</p>
     </section>
 
 
@@ -208,6 +208,45 @@
 
             <aside class="read-more-wrap outer">
                 <div class="read-more inner">
+                        
+<article class="post-card post">
+
+    <a class="post-card-image-link" href="/21/">
+
+        <img class="post-card-image"
+            srcset="/content/images/size/w300/2026/12/IMG_3707-Large.jpeg 300w,
+                    /content/images/size/w600/2026/12/IMG_3707-Large.jpeg 600w,
+                    /content/images/size/w1000/2026/12/IMG_3707-Large.jpeg 1000w,
+                    /content/images/size/w2000/2026/12/IMG_3707-Large.jpeg 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="/content/images/size/w600/2026/12/IMG_3707-Large.jpeg"
+            alt="21"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/21/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    21
+                </h2>
+            </header>
+                <div class="post-card-excerpt">I&#39;m 21</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-12-07">Dec 7, 2026</time>
+        </footer>
+
+    </div>
+
+</article>
                         
 <article class="post-card post">
 
@@ -291,46 +330,6 @@
     </div>
 
 </article>
-                        
-<article class="post-card post">
-
-    <a class="post-card-image-link" href="/summer-after-freshman-year/">
-
-        <img class="post-card-image"
-            srcset="/content/images/size/w300/2025/09/IMG_3930.JPEG 300w,
-                    /content/images/size/w600/2025/09/IMG_3930.JPEG 600w,
-                    /content/images/size/w1000/2025/09/IMG_3930.JPEG 1000w,
-                    /content/images/size/w2000/2025/09/IMG_3930.JPEG 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2025/09/IMG_3930.JPEG"
-            alt="The Summer After Freshman Year"
-            loading="lazy"
-        />
-
-
-    </a>
-
-    <div class="post-card-content">
-
-        <a class="post-card-content-link" href="/summer-after-freshman-year/">
-            <header class="post-card-header">
-                <div class="post-card-tags">
-                </div>
-                <h2 class="post-card-title">
-                    The Summer After Freshman Year
-                </h2>
-            </header>
-                <div class="post-card-excerpt">Fun memories of my summer 2025.</div>
-        </a>
-
-        <footer class="post-card-meta">
-            <time class="post-card-meta-date" datetime="2025-10-06">Oct 6, 2025</time>
-                <span class="post-card-meta-length">9 min read</span>
-        </footer>
-
-    </div>
-
-</article>
                 </div>
             </aside>
 
@@ -396,7 +395,7 @@
     integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
     crossorigin="anonymous">
 </script>
-<script src="/assets/built/casper.js?v=9427fdeac3"></script>
+<script src="/assets/built/casper.js?v=cc0ec5e8b9"></script>
 <script>
 $(document).ready(function () {
     // Mobile Menu Trigger

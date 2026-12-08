@@ -8,10 +8,10 @@
     <meta name="HandheldFriendly" content="True" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <link rel="preload" as="style" href="/assets/built/screen.css?v=9427fdeac3" />
-    <link rel="preload" as="script" href="/assets/built/casper.js?v=9427fdeac3" />
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=cc0ec5e8b9" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=cc0ec5e8b9" />
 
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=9427fdeac3" />
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=cc0ec5e8b9" />
 
     <meta name="description" content="My first CCS Computing project: a computer vision Ping Pong scoreboard.">
     <link rel="icon" href="https://blog.dylanlu.com/content/images/size/w256h256/2023/03/icon_ball.png" type="image/png">
@@ -62,9 +62,9 @@
         "name": "Dylan Lu",
         "image": {
             "@type": "ImageObject",
-            "url": "https://blog.dylanlu.com/content/images/2023/03/IMG_4955-2.jpg",
-            "width": 1200,
-            "height": 1258
+            "url": "https://blog.dylanlu.com/content/images/2026/09/IMG_2868-1.jpg",
+            "width": 867,
+            "height": 809
         },
         "url": "https://blog.dylanlu.com/author/dylan/",
         "sameAs": [
@@ -165,7 +165,7 @@
             <ul class="author-list">
                 <li class="author-list-item">
                     <a href="/author/dylan/" class="author-avatar" aria-label="Read more of Dylan Lu">
-                        <img class="author-profile-image" src="/content/images/size/w100/2023/03/IMG_4955-2.jpg" alt="Dylan Lu" />
+                        <img class="author-profile-image" src="/content/images/size/w100/2026/09/IMG_2868-1.jpg" alt="Dylan Lu" />
                     </a>
                 </li>
             </ul>
@@ -196,7 +196,7 @@
     </header>
 
     <section class="gh-content gh-canvas">
-        <p>For my CCS Computing Lab class, I'm working on an app to automatically track and display ping pong scores on the phone (using computer vision). Right off the bat, however, there are a lot of problems to consider. First off, the ball can be hit at such high speeds that it would be impossible to capture precise movement data at 60fps. Also, you'd have to position the camera to perfectly capture the entire table, which may not necessarily be possible in all scenarios.</p><h2 id="my-first-prototype">My First Prototype</h2><p>To combat these issues, I decided to track points in a simpler—though less automated—fashion. When a player wins a point, they simply raise their non-dominant hand to indicate that they've won.</p><p>Though this approach is much more basic, I think it works better in practice, even if there's a way to track the ball accurately. Considering how many edge cases there are for deciding who wins a rally, it's probably better to let the human decide, rather than hope that the AI will guess correctly; using the hand-raise method ensures that the players always have control over the score, not letting there be any mistakes that they'd have to manually override.</p><p>To test my idea, I built a quick prototype using Python and my Macbook webcam. The demo code uses OpenCV and Google's MediaPipe to detect the players and determine whether they've raised their hand or not.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/ccs-cs1l-f24/ping-pong?ref=localhost"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - ccs-cs1l-f24/ping-pong: Ping pong scoreboard using computer vision</div><div class="kg-bookmark-description">Ping pong scoreboard using computer vision. Contribute to ccs-cs1l-f24/ping-pong development by creating an account on GitHub.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://github.githubassets.com/assets/pinned-octocat-093da3e6fa40.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">ccs-cs1l-f24</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://opengraph.githubassets.com/1cb200e92bd5a0aaed640a71e3050da37c2b8ce15c1193da8e555da187407bec/ccs-cs1l-f24/ping-pong" alt=""></div></a></figure><p>After testing it at the downstairs ping pong table, it seems to work pretty well! Now time to build it for iOS.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png" class="kg-image" alt="" loading="lazy" width="2000" height="1170" srcset="https://blog.dylanlu.com/content/images/size/w600/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 1600w, https://blog.dylanlu.com/content/images/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 2250w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Raising my left hand to indicate I've won</span></figcaption></figure><h2 id="moving-it-to-ios">Moving it to iOS</h2><p>This step was a little harder since I have much less experience with Xcode and Swift, but I actually ended up learning a lot by forcing myself to build it here. When building previous Xcode projects, I had no idea what the MVVM (Model-View-ViewModel) or MVC (Model-ViewController) architectures were, so I got confused when I'd see so many different project formats. This time, however, I decided to learn one and stick with it. SwiftUI is a new framework that Apple recommends and uses the MVVM architecture, so I decided to go with that. It's actually pretty similar to React, where Views are like "dumb" components that render the props they're given, and ViewModels handle the backend logic. For MVC, ViewControllers are supposed to handle the logic and rendering at the same time, which can get messy.</p><p>Since SwiftUI is relatively newer and offers less control than UIKit (the previous framework), I spent most of my initial time trying to port Google's example iOS code for MediaPipe to work under SwiftUI. Luckily, the process wasn't that hard, as SwiftUI gives us a UIViewRepresentable class that allows you to run UIKit code in a SwiftUI app.</p><p>Once MediaPipe was set up, all I needed to do was write a callback function that processes the pose information, as seen below.</p><pre><code class="language-Swift">extension ScoreDetectionService: PoseLandmarkerServiceLiveStreamDelegate {
+        <p>For my CCS Computing Lab class, I'm working on an app to automatically track and display ping pong scores on the phone (using computer vision). Right off the bat, however, there are a lot of problems to consider. First off, the ball can be hit at such high speeds that it would be impossible to capture precise movement data at 60fps. Also, you'd have to position the camera to perfectly capture the entire table, which may not necessarily be possible in all scenarios.</p><h2 id="my-first-prototype">My First Prototype</h2><p>To combat these issues, I decided to track points in a simpler—though less automated—fashion. When a player wins a point, they simply raise their non-dominant hand to indicate that they've won.</p><p>Though this approach is much more basic, I think it works better in practice, even if there's a way to track the ball accurately. Considering how many edge cases there are for deciding who wins a rally, it's probably better to let the human decide, rather than hope that the AI will guess correctly; using the hand-raise method ensures that the players always have control over the score, not letting there be any mistakes that they'd have to manually override.</p><p>To test my idea, I built a quick prototype using Python and my Macbook webcam. The demo code uses OpenCV and Google's MediaPipe to detect the players and determine whether they've raised their hand or not.</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/ccs-cs1l-f24/ping-pong?ref=dylan-desktop.tail90f9a9.ts.net"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - ccs-cs1l-f24/ping-pong: Ping pong scoreboard using computer vision</div><div class="kg-bookmark-description">Ping pong scoreboard using computer vision. Contribute to ccs-cs1l-f24/ping-pong development by creating an account on GitHub.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://github.githubassets.com/assets/pinned-octocat-093da3e6fa40.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">ccs-cs1l-f24</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://opengraph.githubassets.com/1cb200e92bd5a0aaed640a71e3050da37c2b8ce15c1193da8e555da187407bec/ccs-cs1l-f24/ping-pong" alt=""></div></a></figure><p>After testing it at the downstairs ping pong table, it seems to work pretty well! Now time to build it for iOS.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png" class="kg-image" alt="" loading="lazy" width="2000" height="1170" srcset="https://blog.dylanlu.com/content/images/size/w600/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 1600w, https://blog.dylanlu.com/content/images/2024/10/Screenshot_2024-10-20_at_10.26.05_PM.png 2250w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Raising my left hand to indicate I've won</span></figcaption></figure><h2 id="moving-it-to-ios">Moving it to iOS</h2><p>This step was a little harder since I have much less experience with Xcode and Swift, but I actually ended up learning a lot by forcing myself to build it here. When building previous Xcode projects, I had no idea what the MVVM (Model-View-ViewModel) or MVC (Model-ViewController) architectures were, so I got confused when I'd see so many different project formats. This time, however, I decided to learn one and stick with it. SwiftUI is a new framework that Apple recommends and uses the MVVM architecture, so I decided to go with that. It's actually pretty similar to React, where Views are like "dumb" components that render the props they're given, and ViewModels handle the backend logic. For MVC, ViewControllers are supposed to handle the logic and rendering at the same time, which can get messy.</p><p>Since SwiftUI is relatively newer and offers less control than UIKit (the previous framework), I spent most of my initial time trying to port Google's example iOS code for MediaPipe to work under SwiftUI. Luckily, the process wasn't that hard, as SwiftUI gives us a UIViewRepresentable class that allows you to run UIKit code in a SwiftUI app.</p><p>Once MediaPipe was set up, all I needed to do was write a callback function that processes the pose information, as seen below.</p><pre><code class="language-Swift">extension ScoreDetectionService: PoseLandmarkerServiceLiveStreamDelegate {
     func poseLandmarkerService(_ poseLandmarkerService: PoseLandmarkerService, didFinishDetection result: ResultBundle?, error: Error?) {
         // This delegate is called by the PoseLandmarkerService delegate, which processes data then gives it to us
         guard let poseLandmarkerResult = result?.poseLandmarkerResults.first as? PoseLandmarkerResult else { return }
@@ -264,7 +264,7 @@
     }
 }
 </code></pre>
-<p>And the result works pretty well!</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2024/10/ping-pong-ios.png" class="kg-image" alt="" loading="lazy" width="2000" height="923" srcset="https://blog.dylanlu.com/content/images/size/w600/2024/10/ping-pong-ios.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2024/10/ping-pong-ios.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2024/10/ping-pong-ios.png 1600w, https://blog.dylanlu.com/content/images/2024/10/ping-pong-ios.png 2000w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">To lazy to go downstairs but it works!</span></figcaption></figure><h2 id="next-steps">Next Steps</h2><p>I actually ended up testing the app and it seems to work fine. The only problem is that no one wants to raise their hand, either because it's awkward or just annoying.</p><p>For my next steps, I have two ideas:</p><ol><li>The logical next step is to make the app automatically detect the points (despite the challenges I described earlier). Someone on YouTube kind of got this working, so it's definitely possible.</li><li>Perhaps more interesting, I want to build an app that will "transcribe" the game into a full 3D reconstructed live scene, where the player can go back and analyze their form and see where they can improve. I'll do this by detecting where in space each item is at every frame, then rendering that into a 3D scene with something like Three.js or Unity. I was thinking of using low poly models to make everything look more cohesive.</li></ol><p>For my second idea, I also want to try implementing a deep learning model that will test your form against professional players' forms that hit the ball in a similar situation; thus you can see how to improve. To go even further, an LLM could teach you specific steps/advice to achieve better form.</p><p>Overall, I think my next steps will be way harder and more ambitious, but hey, that sounds more fun anyway.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2024/10/image.png" class="kg-image" alt="" loading="lazy" width="2000" height="1064" srcset="https://blog.dylanlu.com/content/images/size/w600/2024/10/image.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2024/10/image.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2024/10/image.png 1600w, https://blog.dylanlu.com/content/images/2024/10/image.png 2077w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Inspiration - </span><a href="https://www.youtube.com/watch?v=WS9ST9A6XEM&ref=localhost"><span style="white-space: pre-wrap;">https://www.youtube.com/watch?v=WS9ST9A6XEM</span></a></figcaption></figure><p></p>
+<p>And the result works pretty well!</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2024/10/ping-pong-ios.png" class="kg-image" alt="" loading="lazy" width="2000" height="923" srcset="https://blog.dylanlu.com/content/images/size/w600/2024/10/ping-pong-ios.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2024/10/ping-pong-ios.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2024/10/ping-pong-ios.png 1600w, https://blog.dylanlu.com/content/images/2024/10/ping-pong-ios.png 2000w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">To lazy to go downstairs but it works!</span></figcaption></figure><h2 id="next-steps">Next Steps</h2><p>I actually ended up testing the app and it seems to work fine. The only problem is that no one wants to raise their hand, either because it's awkward or just annoying.</p><p>For my next steps, I have two ideas:</p><ol><li>The logical next step is to make the app automatically detect the points (despite the challenges I described earlier). Someone on YouTube kind of got this working, so it's definitely possible.</li><li>Perhaps more interesting, I want to build an app that will "transcribe" the game into a full 3D reconstructed live scene, where the player can go back and analyze their form and see where they can improve. I'll do this by detecting where in space each item is at every frame, then rendering that into a 3D scene with something like Three.js or Unity. I was thinking of using low poly models to make everything look more cohesive.</li></ol><p>For my second idea, I also want to try implementing a deep learning model that will test your form against professional players' forms that hit the ball in a similar situation; thus you can see how to improve. To go even further, an LLM could teach you specific steps/advice to achieve better form.</p><p>Overall, I think my next steps will be way harder and more ambitious, but hey, that sounds more fun anyway.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2024/10/image.png" class="kg-image" alt="" loading="lazy" width="2000" height="1064" srcset="https://blog.dylanlu.com/content/images/size/w600/2024/10/image.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2024/10/image.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2024/10/image.png 1600w, https://blog.dylanlu.com/content/images/2024/10/image.png 2077w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Inspiration - </span><a href="https://www.youtube.com/watch?v=WS9ST9A6XEM&ref=dylan-desktop.tail90f9a9.ts.net"><span style="white-space: pre-wrap;">https://www.youtube.com/watch?v=WS9ST9A6XEM</span></a></figcaption></figure><p></p>
     </section>
 
 
@@ -276,6 +276,45 @@
 
             <aside class="read-more-wrap outer">
                 <div class="read-more inner">
+                        
+<article class="post-card post">
+
+    <a class="post-card-image-link" href="/21/">
+
+        <img class="post-card-image"
+            srcset="/content/images/size/w300/2026/12/IMG_3707-Large.jpeg 300w,
+                    /content/images/size/w600/2026/12/IMG_3707-Large.jpeg 600w,
+                    /content/images/size/w1000/2026/12/IMG_3707-Large.jpeg 1000w,
+                    /content/images/size/w2000/2026/12/IMG_3707-Large.jpeg 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="/content/images/size/w600/2026/12/IMG_3707-Large.jpeg"
+            alt="21"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/21/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    21
+                </h2>
+            </header>
+                <div class="post-card-excerpt">I&#39;m 21</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-12-07">Dec 7, 2026</time>
+        </footer>
+
+    </div>
+
+</article>
                         
 <article class="post-card post">
 
@@ -359,46 +398,6 @@
     </div>
 
 </article>
-                        
-<article class="post-card post">
-
-    <a class="post-card-image-link" href="/summer-after-freshman-year/">
-
-        <img class="post-card-image"
-            srcset="/content/images/size/w300/2025/09/IMG_3930.JPEG 300w,
-                    /content/images/size/w600/2025/09/IMG_3930.JPEG 600w,
-                    /content/images/size/w1000/2025/09/IMG_3930.JPEG 1000w,
-                    /content/images/size/w2000/2025/09/IMG_3930.JPEG 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2025/09/IMG_3930.JPEG"
-            alt="The Summer After Freshman Year"
-            loading="lazy"
-        />
-
-
-    </a>
-
-    <div class="post-card-content">
-
-        <a class="post-card-content-link" href="/summer-after-freshman-year/">
-            <header class="post-card-header">
-                <div class="post-card-tags">
-                </div>
-                <h2 class="post-card-title">
-                    The Summer After Freshman Year
-                </h2>
-            </header>
-                <div class="post-card-excerpt">Fun memories of my summer 2025.</div>
-        </a>
-
-        <footer class="post-card-meta">
-            <time class="post-card-meta-date" datetime="2025-10-06">Oct 6, 2025</time>
-                <span class="post-card-meta-length">9 min read</span>
-        </footer>
-
-    </div>
-
-</article>
                 </div>
             </aside>
 
@@ -464,7 +463,7 @@
     integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
     crossorigin="anonymous">
 </script>
-<script src="/assets/built/casper.js?v=9427fdeac3"></script>
+<script src="/assets/built/casper.js?v=cc0ec5e8b9"></script>
 <script>
 $(document).ready(function () {
     // Mobile Menu Trigger

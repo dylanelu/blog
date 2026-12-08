@@ -8,10 +8,10 @@
     <meta name="HandheldFriendly" content="True" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <link rel="preload" as="style" href="/assets/built/screen.css?v=9427fdeac3" />
-    <link rel="preload" as="script" href="/assets/built/casper.js?v=9427fdeac3" />
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=cc0ec5e8b9" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=cc0ec5e8b9" />
 
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=9427fdeac3" />
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=cc0ec5e8b9" />
 
     <meta name="description" content="Building a MIPS interpreter from scratch with Python.">
     <link rel="icon" href="https://blog.dylanlu.com/content/images/size/w256h256/2023/03/icon_ball.png" type="image/png">
@@ -62,9 +62,9 @@
         "name": "Dylan Lu",
         "image": {
             "@type": "ImageObject",
-            "url": "https://blog.dylanlu.com/content/images/2023/03/IMG_4955-2.jpg",
-            "width": 1200,
-            "height": 1258
+            "url": "https://blog.dylanlu.com/content/images/2026/09/IMG_2868-1.jpg",
+            "width": 867,
+            "height": 809
         },
         "url": "https://blog.dylanlu.com/author/dylan/",
         "sameAs": [
@@ -165,7 +165,7 @@
             <ul class="author-list">
                 <li class="author-list-item">
                     <a href="/author/dylan/" class="author-avatar" aria-label="Read more of Dylan Lu">
-                        <img class="author-profile-image" src="/content/images/size/w100/2023/03/IMG_4955-2.jpg" alt="Dylan Lu" />
+                        <img class="author-profile-image" src="/content/images/size/w100/2026/09/IMG_2868-1.jpg" alt="Dylan Lu" />
                     </a>
                 </li>
             </ul>
@@ -196,7 +196,7 @@
     </header>
 
     <section class="gh-content gh-canvas">
-        <p>In my CCS 1B class (equivalent to UCSB's CS 64), we are learning about Assembly using the MIPS instruction set. Most of the "labs" are just homework questions about implementing simple programs or doing bit shifting by hand. As a CCS student, we get to do something a little more fun—we're building an entire Assembly interpreter from scratch!</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/image.png" class="kg-image" alt="" loading="lazy" width="781" height="528" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/image.png 600w, https://blog.dylanlu.com/content/images/2025/02/image.png 781w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Example: minimum.asm</span></figcaption></figure><p>GitHub repo here:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/ThePickleGawd/MIPS-python?ref=localhost"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - ThePickleGawd/MIPS-python: MIPS Assembly Interpreter in Python</div><div class="kg-bookmark-description">MIPS Assembly Interpreter in Python. Contribute to ThePickleGawd/MIPS-python development by creating an account on GitHub.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://github.githubassets.com/assets/pinned-octocat-093da3e6fa40.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">ThePickleGawd</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://opengraph.githubassets.com/fb04f244dbdb93beb8662663c2be6a8b613573c761ef36bc11cb6dd8397e5c9f/ThePickleGawd/MIPS-python" alt=""></div></a></figure><h2 id="getting-started">Getting Started</h2><p>Prof. Balkind gave us the option to use any language we wanted. For me, that meant I'd either be writing this in C++ or Python. But obviously I chose Python since it's way easier.</p><p>We learned that CPUs follow a "fetch-decode-execute" cycle to process instructions. So I wanted to abstract all the functionality into a nice, clean loop.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/code.png" class="kg-image" alt="" loading="lazy" width="758" height="634" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/code.png 600w, https://blog.dylanlu.com/content/images/2025/02/code.png 758w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">main.py</span></figcaption></figure><p>Now, I just have to build out each component, and I'll be done!</p><h2 id="decode">Decode</h2><p>I started with decode since that was the most straightforward. Basically, the goal was to take an instruction represented in hex (for example: <code>0x014B4820</code>), and parse it into something easier for me to work with. I decided to build my own Python type based on the MIPS reference card.</p>
+        <p>In my CCS 1B class (equivalent to UCSB's CS 64), we are learning about Assembly using the MIPS instruction set. Most of the "labs" are just homework questions about implementing simple programs or doing bit shifting by hand. As a CCS student, we get to do something a little more fun—we're building an entire Assembly interpreter from scratch!</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/image.png" class="kg-image" alt="" loading="lazy" width="781" height="528" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/image.png 600w, https://blog.dylanlu.com/content/images/2025/02/image.png 781w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Example: minimum.asm</span></figcaption></figure><p>GitHub repo here:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/ThePickleGawd/MIPS-python?ref=dylan-desktop.tail90f9a9.ts.net"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - ThePickleGawd/MIPS-python: MIPS Assembly Interpreter in Python</div><div class="kg-bookmark-description">MIPS Assembly Interpreter in Python. Contribute to ThePickleGawd/MIPS-python development by creating an account on GitHub.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://github.githubassets.com/assets/pinned-octocat-093da3e6fa40.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">ThePickleGawd</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://opengraph.githubassets.com/fb04f244dbdb93beb8662663c2be6a8b613573c761ef36bc11cb6dd8397e5c9f/ThePickleGawd/MIPS-python" alt=""></div></a></figure><h2 id="getting-started">Getting Started</h2><p>Prof. Balkind gave us the option to use any language we wanted. For me, that meant I'd either be writing this in C++ or Python. But obviously I chose Python since it's way easier.</p><p>We learned that CPUs follow a "fetch-decode-execute" cycle to process instructions. So I wanted to abstract all the functionality into a nice, clean loop.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/code.png" class="kg-image" alt="" loading="lazy" width="758" height="634" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/code.png 600w, https://blog.dylanlu.com/content/images/2025/02/code.png 758w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">main.py</span></figcaption></figure><p>Now, I just have to build out each component, and I'll be done!</p><h2 id="decode">Decode</h2><p>I started with decode since that was the most straightforward. Basically, the goal was to take an instruction represented in hex (for example: <code>0x014B4820</code>), and parse it into something easier for me to work with. I decided to build my own Python type based on the MIPS reference card.</p>
 <figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/code-1.png" class="kg-image" alt="" loading="lazy" width="1002" height="672" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/code-1.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/code-1.png 1000w, https://blog.dylanlu.com/content/images/2025/02/code-1.png 1002w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Depending on instr_type, some fields may not have a value</span></figcaption></figure><p>After some bit shifting and masking, I was able to construct the dictionary and return it.</p><h2 id="execute">Execute</h2><p>Now that we can easily understand each instruction, we need to tell our interpreter what to do when they see it. I started with a map from the opcode/funct parameter to the corresponding function definition. I made a dict for R, I, and J types.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/code-2.png" class="kg-image" alt="" loading="lazy" width="1356" height="786" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/code-2.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/code-2.png 1000w, https://blog.dylanlu.com/content/images/2025/02/code-2.png 1356w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">functions.py</span></figcaption></figure><p>Then, I grinded out each function. For example, here's a very simple implementation of <code>addi</code>.</p>
 <figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/code-5.png" class="kg-image" alt="" loading="lazy" width="1636" height="444" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/code-5.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/code-5.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2025/02/code-5.png 1600w, https://blog.dylanlu.com/content/images/2025/02/code-5.png 1636w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">functions.py</span></figcaption></figure><p>The most annoying part was implementing <code>beq</code> and <code>bne</code>. Everytime I fetch an instruction, I automatically increment the Program Counter, but MIPS reference card assumes that you don't increment it when you call <code>beq/bne</code>. I spent like 3 hours debugging this until I finally realized this. Ugh.</p>
 <figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/code-3.png" class="kg-image" alt="" loading="lazy" width="1464" height="710" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/code-3.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/code-3.png 1000w, https://blog.dylanlu.com/content/images/2025/02/code-3.png 1464w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">functions.py</span></figcaption></figure><p>Writing <code>syscall</code> was also a little annoying because for some reason the data was in little endian format so I had read the hex bytes backwards, but then increment the memory address forward after reading each word.</p>
@@ -219,6 +219,45 @@
 
             <aside class="read-more-wrap outer">
                 <div class="read-more inner">
+                        
+<article class="post-card post">
+
+    <a class="post-card-image-link" href="/21/">
+
+        <img class="post-card-image"
+            srcset="/content/images/size/w300/2026/12/IMG_3707-Large.jpeg 300w,
+                    /content/images/size/w600/2026/12/IMG_3707-Large.jpeg 600w,
+                    /content/images/size/w1000/2026/12/IMG_3707-Large.jpeg 1000w,
+                    /content/images/size/w2000/2026/12/IMG_3707-Large.jpeg 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="/content/images/size/w600/2026/12/IMG_3707-Large.jpeg"
+            alt="21"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/21/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    21
+                </h2>
+            </header>
+                <div class="post-card-excerpt">I&#39;m 21</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-12-07">Dec 7, 2026</time>
+        </footer>
+
+    </div>
+
+</article>
                         
 <article class="post-card post">
 
@@ -302,46 +341,6 @@
     </div>
 
 </article>
-                        
-<article class="post-card post">
-
-    <a class="post-card-image-link" href="/summer-after-freshman-year/">
-
-        <img class="post-card-image"
-            srcset="/content/images/size/w300/2025/09/IMG_3930.JPEG 300w,
-                    /content/images/size/w600/2025/09/IMG_3930.JPEG 600w,
-                    /content/images/size/w1000/2025/09/IMG_3930.JPEG 1000w,
-                    /content/images/size/w2000/2025/09/IMG_3930.JPEG 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2025/09/IMG_3930.JPEG"
-            alt="The Summer After Freshman Year"
-            loading="lazy"
-        />
-
-
-    </a>
-
-    <div class="post-card-content">
-
-        <a class="post-card-content-link" href="/summer-after-freshman-year/">
-            <header class="post-card-header">
-                <div class="post-card-tags">
-                </div>
-                <h2 class="post-card-title">
-                    The Summer After Freshman Year
-                </h2>
-            </header>
-                <div class="post-card-excerpt">Fun memories of my summer 2025.</div>
-        </a>
-
-        <footer class="post-card-meta">
-            <time class="post-card-meta-date" datetime="2025-10-06">Oct 6, 2025</time>
-                <span class="post-card-meta-length">9 min read</span>
-        </footer>
-
-    </div>
-
-</article>
                 </div>
             </aside>
 
@@ -407,7 +406,7 @@
     integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
     crossorigin="anonymous">
 </script>
-<script src="/assets/built/casper.js?v=9427fdeac3"></script>
+<script src="/assets/built/casper.js?v=cc0ec5e8b9"></script>
 <script>
 $(document).ready(function () {
     // Mobile Menu Trigger

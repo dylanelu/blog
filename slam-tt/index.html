@@ -8,10 +8,10 @@
     <meta name="HandheldFriendly" content="True" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <link rel="preload" as="style" href="/assets/built/screen.css?v=9427fdeac3" />
-    <link rel="preload" as="script" href="/assets/built/casper.js?v=9427fdeac3" />
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=cc0ec5e8b9" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=cc0ec5e8b9" />
 
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=9427fdeac3" />
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=cc0ec5e8b9" />
 
     <meta name="description" content="CCS 1L Fall Project. View real ping pong games in 3D.">
     <link rel="icon" href="https://blog.dylanlu.com/content/images/size/w256h256/2023/03/icon_ball.png" type="image/png">
@@ -62,9 +62,9 @@
         "name": "Dylan Lu",
         "image": {
             "@type": "ImageObject",
-            "url": "https://blog.dylanlu.com/content/images/2023/03/IMG_4955-2.jpg",
-            "width": 1200,
-            "height": 1258
+            "url": "https://blog.dylanlu.com/content/images/2026/09/IMG_2868-1.jpg",
+            "width": 867,
+            "height": 809
         },
         "url": "https://blog.dylanlu.com/author/dylan/",
         "sameAs": [
@@ -165,7 +165,7 @@
             <ul class="author-list">
                 <li class="author-list-item">
                     <a href="/author/dylan/" class="author-avatar" aria-label="Read more of Dylan Lu">
-                        <img class="author-profile-image" src="/content/images/size/w100/2023/03/IMG_4955-2.jpg" alt="Dylan Lu" />
+                        <img class="author-profile-image" src="/content/images/size/w100/2026/09/IMG_2868-1.jpg" alt="Dylan Lu" />
                     </a>
                 </li>
             </ul>
@@ -197,7 +197,7 @@
     </header>
 
     <section class="gh-content gh-canvas">
-        <p>I finished this project last quarter and I lowkey forgot to write a post. Here's the repo:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/ccs-cs1l-f24/SLAM-TT?ref=localhost"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - ccs-cs1l-f24/SLAM-TT: Transform monocular footage of table tennis into 3D scene. Based on TTNet and WHAM</div><div class="kg-bookmark-description">Transform monocular footage of table tennis into 3D scene. Based on TTNet and WHAM - ccs-cs1l-f24/SLAM-TT</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://github.githubassets.com/assets/pinned-octocat-093da3e6fa40.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">ccs-cs1l-f24</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://opengraph.githubassets.com/f67954c59447341795404fdab0ea5825c98ed276995c1feb07d2df35fb0146dc/ccs-cs1l-f24/SLAM-TT" alt=""></div></a></figure><figure class="kg-card kg-embed-card"><iframe width="200" height="113" src="https://www.youtube.com/embed/F_HpfIQpiJo?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="SLAM-TT: 3D Reconstruction of Table Tennis"></iframe></figure><p>Looking back, the video is cringey and too long. Too bad we're not making one for this quarter; I had some fire ideas for my VR Chinese game.</p><h2 id="how-i-built-it">How I Built It</h2><p>Since I have a lot of stuff written in the README of my GitHub repo, I'll do a very high level overview.</p><h3 id="ttnet">TTNet</h3><p>This project provides me with data and PyTorch code to train a vision model to detect the ball position at each frame. I also get the table boundaries and whether it thinks the ball is currently touching the table.</p><p>I first detect all ball bounces, then use homography to map the frame coordinates into real world coordinates (relative to the table). We can use this data to reconstruct the ball position at every frame.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/image-1.png" class="kg-image" alt="" loading="lazy" width="1984" height="1212" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/image-1.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/image-1.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2025/02/image-1.png 1600w, https://blog.dylanlu.com/content/images/2025/02/image-1.png 1984w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Every bounce on table</span></figcaption></figure><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://arxiv.org/abs/2004.09927?ref=localhost"><div class="kg-bookmark-content"><div class="kg-bookmark-title">TTNet: Real-time temporal and spatial video analysis of table tennis</div><div class="kg-bookmark-description">We present a neural network TTNet aimed at real-time processing of high-resolution table tennis videos, providing both temporal (events spotting) and spatial (ball detection and semantic segmentation) data. This approach gives core information for reasoning score updates by an auto-referee system. We also publish a multi-task dataset OpenTTGames with videos of table tennis games in 120 fps labeled with events, semantic segmentation masks, and ball coordinates for evaluation of multi-task approaches, primarily oriented on spotting of quick events and small objects tracking. TTNet demonstrated 97.0% accuracy in game events spotting along with 2 pixels RMSE in ball detection with 97.5% accuracy on the test part of the presented dataset. The proposed network allows the processing of downscaled full HD videos with inference time below 6 ms per input tensor on a machine with a single consumer-grade GPU. Thus, we are contributing to the development of real-time multi-task deep learning applications and presenting approach, which is potentially capable of substituting manual data collection by sports scouts, providing support for referees’ decision-making, and gathering extra information about the game process.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png" alt=""><span class="kg-bookmark-author">arXiv.org</span><span class="kg-bookmark-publisher">Roman Voeikov</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png" alt=""></div></a></figure><h3 id="wham">WHAM</h3><p>This project takes videos of humans and finds their pose and world position. I use this to accurately get the player's movements and strokes.</p><p>Luckily, we can export the result into Blender, which I then load the animation and export it into Unity for final processing.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/image-3.png" class="kg-image" alt="" loading="lazy" width="1233" height="686" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/image-3.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/image-3.png 1000w, https://blog.dylanlu.com/content/images/2025/02/image-3.png 1233w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Video to 3D Model</span></figcaption></figure><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://wham.is.tue.mpg.de/?ref=localhost"><div class="kg-bookmark-content"><div class="kg-bookmark-title">WHAM</div><div class="kg-bookmark-description"></div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://mpg.de/favicon.ico" alt=""><span class="kg-bookmark-author">WHAM</span><span class="kg-bookmark-publisher">Jonathan Williams</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://wham.is.tue.mpg.de/media/upload/pdf_rev.png" alt=""></div></a></figure><h3 id="unity">Unity</h3><p>Loads bounce data and player animations for the final result! I kind of cheat by lerping bounces instead of actually "simulating" them with physics or whatever. For this application, I think it's fine, but it could be worth exploring in the future.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/demo_transformed.gif" class="kg-image" alt="" loading="lazy" width="426" height="240"><figcaption><span style="white-space: pre-wrap;">Final Result</span></figcaption></figure><h2 id="conclusion">Conclusion</h2><p>If I feel like it, I'll update this post with more visuals. I put a lot more effort into the project than it seems at first glance. Checkout the video if you didn't see it above.</p><figure class="kg-card kg-embed-card"><iframe width="200" height="113" src="https://www.youtube.com/embed/F_HpfIQpiJo?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="SLAM-TT: 3D Reconstruction of Table Tennis"></iframe></figure>
+        <p>I finished this project last quarter and I lowkey forgot to write a post. Here's the repo:</p><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://github.com/ccs-cs1l-f24/SLAM-TT?ref=dylan-desktop.tail90f9a9.ts.net"><div class="kg-bookmark-content"><div class="kg-bookmark-title">GitHub - ccs-cs1l-f24/SLAM-TT: Transform monocular footage of table tennis into 3D scene. Based on TTNet and WHAM</div><div class="kg-bookmark-description">Transform monocular footage of table tennis into 3D scene. Based on TTNet and WHAM - ccs-cs1l-f24/SLAM-TT</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://github.githubassets.com/assets/pinned-octocat-093da3e6fa40.svg" alt=""><span class="kg-bookmark-author">GitHub</span><span class="kg-bookmark-publisher">ccs-cs1l-f24</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://opengraph.githubassets.com/f67954c59447341795404fdab0ea5825c98ed276995c1feb07d2df35fb0146dc/ccs-cs1l-f24/SLAM-TT" alt=""></div></a></figure><figure class="kg-card kg-embed-card"><iframe width="200" height="113" src="https://www.youtube.com/embed/F_HpfIQpiJo?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="SLAM-TT: 3D Reconstruction of Table Tennis"></iframe></figure><p>Looking back, the video is cringey and too long. Too bad we're not making one for this quarter; I had some fire ideas for my VR Chinese game.</p><h2 id="how-i-built-it">How I Built It</h2><p>Since I have a lot of stuff written in the README of my GitHub repo, I'll do a very high level overview.</p><h3 id="ttnet">TTNet</h3><p>This project provides me with data and PyTorch code to train a vision model to detect the ball position at each frame. I also get the table boundaries and whether it thinks the ball is currently touching the table.</p><p>I first detect all ball bounces, then use homography to map the frame coordinates into real world coordinates (relative to the table). We can use this data to reconstruct the ball position at every frame.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/image-1.png" class="kg-image" alt="" loading="lazy" width="1984" height="1212" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/image-1.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/image-1.png 1000w, https://blog.dylanlu.com/content/images/size/w1600/2025/02/image-1.png 1600w, https://blog.dylanlu.com/content/images/2025/02/image-1.png 1984w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Every bounce on table</span></figcaption></figure><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://arxiv.org/abs/2004.09927?ref=dylan-desktop.tail90f9a9.ts.net"><div class="kg-bookmark-content"><div class="kg-bookmark-title">TTNet: Real-time temporal and spatial video analysis of table tennis</div><div class="kg-bookmark-description">We present a neural network TTNet aimed at real-time processing of high-resolution table tennis videos, providing both temporal (events spotting) and spatial (ball detection and semantic segmentation) data. This approach gives core information for reasoning score updates by an auto-referee system. We also publish a multi-task dataset OpenTTGames with videos of table tennis games in 120 fps labeled with events, semantic segmentation masks, and ball coordinates for evaluation of multi-task approaches, primarily oriented on spotting of quick events and small objects tracking. TTNet demonstrated 97.0% accuracy in game events spotting along with 2 pixels RMSE in ball detection with 97.5% accuracy on the test part of the presented dataset. The proposed network allows the processing of downscaled full HD videos with inference time below 6 ms per input tensor on a machine with a single consumer-grade GPU. Thus, we are contributing to the development of real-time multi-task deep learning applications and presenting approach, which is potentially capable of substituting manual data collection by sports scouts, providing support for referees’ decision-making, and gathering extra information about the game process.</div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png" alt=""><span class="kg-bookmark-author">arXiv.org</span><span class="kg-bookmark-publisher">Roman Voeikov</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png" alt=""></div></a></figure><h3 id="wham">WHAM</h3><p>This project takes videos of humans and finds their pose and world position. I use this to accurately get the player's movements and strokes.</p><p>Luckily, we can export the result into Blender, which I then load the animation and export it into Unity for final processing.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/image-3.png" class="kg-image" alt="" loading="lazy" width="1233" height="686" srcset="https://blog.dylanlu.com/content/images/size/w600/2025/02/image-3.png 600w, https://blog.dylanlu.com/content/images/size/w1000/2025/02/image-3.png 1000w, https://blog.dylanlu.com/content/images/2025/02/image-3.png 1233w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Video to 3D Model</span></figcaption></figure><figure class="kg-card kg-bookmark-card"><a class="kg-bookmark-container" href="https://wham.is.tue.mpg.de/?ref=dylan-desktop.tail90f9a9.ts.net"><div class="kg-bookmark-content"><div class="kg-bookmark-title">WHAM</div><div class="kg-bookmark-description"></div><div class="kg-bookmark-metadata"><img class="kg-bookmark-icon" src="https://mpg.de/favicon.ico" alt=""><span class="kg-bookmark-author">WHAM</span><span class="kg-bookmark-publisher">Jonathan Williams</span></div></div><div class="kg-bookmark-thumbnail"><img src="https://wham.is.tue.mpg.de/media/upload/pdf_rev.png" alt=""></div></a></figure><h3 id="unity">Unity</h3><p>Loads bounce data and player animations for the final result! I kind of cheat by lerping bounces instead of actually "simulating" them with physics or whatever. For this application, I think it's fine, but it could be worth exploring in the future.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="https://blog.dylanlu.com/content/images/2025/02/demo_transformed.gif" class="kg-image" alt="" loading="lazy" width="426" height="240"><figcaption><span style="white-space: pre-wrap;">Final Result</span></figcaption></figure><h2 id="conclusion">Conclusion</h2><p>If I feel like it, I'll update this post with more visuals. I put a lot more effort into the project than it seems at first glance. Checkout the video if you didn't see it above.</p><figure class="kg-card kg-embed-card"><iframe width="200" height="113" src="https://www.youtube.com/embed/F_HpfIQpiJo?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="" title="SLAM-TT: 3D Reconstruction of Table Tennis"></iframe></figure>
     </section>
 
 
@@ -209,6 +209,45 @@
 
             <aside class="read-more-wrap outer">
                 <div class="read-more inner">
+                        
+<article class="post-card post">
+
+    <a class="post-card-image-link" href="/21/">
+
+        <img class="post-card-image"
+            srcset="/content/images/size/w300/2026/12/IMG_3707-Large.jpeg 300w,
+                    /content/images/size/w600/2026/12/IMG_3707-Large.jpeg 600w,
+                    /content/images/size/w1000/2026/12/IMG_3707-Large.jpeg 1000w,
+                    /content/images/size/w2000/2026/12/IMG_3707-Large.jpeg 2000w"
+            sizes="(max-width: 1000px) 400px, 800px"
+            src="/content/images/size/w600/2026/12/IMG_3707-Large.jpeg"
+            alt="21"
+            loading="lazy"
+        />
+
+
+    </a>
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/21/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    21
+                </h2>
+            </header>
+                <div class="post-card-excerpt">I&#39;m 21</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-12-07">Dec 7, 2026</time>
+        </footer>
+
+    </div>
+
+</article>
                         
 <article class="post-card post">
 
@@ -292,46 +331,6 @@
     </div>
 
 </article>
-                        
-<article class="post-card post">
-
-    <a class="post-card-image-link" href="/summer-after-freshman-year/">
-
-        <img class="post-card-image"
-            srcset="/content/images/size/w300/2025/09/IMG_3930.JPEG 300w,
-                    /content/images/size/w600/2025/09/IMG_3930.JPEG 600w,
-                    /content/images/size/w1000/2025/09/IMG_3930.JPEG 1000w,
-                    /content/images/size/w2000/2025/09/IMG_3930.JPEG 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2025/09/IMG_3930.JPEG"
-            alt="The Summer After Freshman Year"
-            loading="lazy"
-        />
-
-
-    </a>
-
-    <div class="post-card-content">
-
-        <a class="post-card-content-link" href="/summer-after-freshman-year/">
-            <header class="post-card-header">
-                <div class="post-card-tags">
-                </div>
-                <h2 class="post-card-title">
-                    The Summer After Freshman Year
-                </h2>
-            </header>
-                <div class="post-card-excerpt">Fun memories of my summer 2025.</div>
-        </a>
-
-        <footer class="post-card-meta">
-            <time class="post-card-meta-date" datetime="2025-10-06">Oct 6, 2025</time>
-                <span class="post-card-meta-length">9 min read</span>
-        </footer>
-
-    </div>
-
-</article>
                 </div>
             </aside>
 
@@ -397,7 +396,7 @@
     integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
     crossorigin="anonymous">
 </script>
-<script src="/assets/built/casper.js?v=9427fdeac3"></script>
+<script src="/assets/built/casper.js?v=cc0ec5e8b9"></script>
 <script>
 $(document).ready(function () {
     // Mobile Menu Trigger
